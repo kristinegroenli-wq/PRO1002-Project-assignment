@@ -1,10 +1,5 @@
-from flask import Flask
+#using some of the code from the ONF movies example
+from flask import Flask, render_template
+import database
+app= Flask('Migraine Diary')
 
-app = Flask(__name__)
-
-@app.route('/')
-def hello_world():
-       return 'Hello, World!'
-
-if __name__ == '__main__':
-       app.run(debug=True)
