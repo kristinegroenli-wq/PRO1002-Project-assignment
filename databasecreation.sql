@@ -11,6 +11,8 @@ DROP TABLE IF EXISTS episode_trigger;
 -- user table --
 CREATE TABLE user (id INTEGER NOT NULL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL);
 
+INSERT INTO user (name, email) VALUES ('Kristine', 'kristine@test.com')
+
 -- migraine episode table --
 CREATE TABLE migraine_episode (id INTEGER NOT NULL PRIMARY KEY, user_id INTEGER NOT NULL, date DATE NOT NULL,
     migraine_start TIME NOT NULL, migraine_end TIME NOT NULL, pain_level INTEGER NOT NULL, aura INTEGER NOT NULL,
@@ -22,6 +24,14 @@ CREATE TABLE episode_trigger (episode_id INTEGER NOT NULL, trigger_id INTEGER NO
 
 -- trigger table -- 
 CREATE TABLE trigger (id INTEGER NOT NULL PRIMARY KEY,  trigger_name TEXT NOT NULL);
+
+INSERT INTO trigger (trigger_name) VALUES ('Sensory Overload');
+INSERT INTO trigger (trigger_name) VALUES ('Poor Sleep');
+INSERT INTO trigger (trigger_name) VALUES ('Stress');
+INSERT INTO trigger (trigger_name) VALUES ('Dehydration');
+INSERT INTO trigger (trigger_name) VALUES ('Hormones');
+INSERT INTO trigger (trigger_name) VALUES ('Low Blood Sugar');
+INSERT INTO trigger (trigger_name) VALUES ('Weather Shifts');
 
 -- comment table --
 CREATE TABLE comment (id INTEGER NOT NULL PRIMARY KEY, episode_id INTEGER NOT NULL, title TEXT NOT NULL, comment_date DATE NOT NULL, comment_text TEXT NOT NULL,
