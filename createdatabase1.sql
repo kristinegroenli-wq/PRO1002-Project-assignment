@@ -1,4 +1,3 @@
-
 -- Using the DROP TABLE logic as we do at work to remove existing tables for easier testing
 DROP TABLE IF EXISTS triggers;
 DROP TABLE IF EXISTS episode_trigger;
