@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Migraine Diary</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"/>
+  </head>
+  <body>
+    <header>
+      <h1>Migraine Diary</h1>
+    </header>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+      </ul>
+    </nav>
+    <section>
+      {% block content %}{% endblock %}
+    </section>
+  </body>
+</html>
