@@ -1,0 +1,39 @@
+nav {
+    border: thin solid black;
+    border-left: none;
+    border-right: none;
+    margin: 0 0 1em 0;
+    padding: 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav li {
+    display: inline;
+    padding-right: 1em;
+}
+
+
+td {
+    padding-right: 2em;
+    border: 2px solid blueviolet;
+}
+
+th {
+    padding-right: 2em;
+    border: 2px solid black;
+}
+
+
+.all-episode-details {
+    padding-left: 2em;
+}
+
+.allcomments {
+    padding-left: 2em;
+    margin-bottom: 2em;
+    border: 1px solid black;
+}
