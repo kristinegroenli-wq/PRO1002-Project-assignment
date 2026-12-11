@@ -1,0 +1,48 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Migraine Episode details</h2>
+<h3>Here you will find details regarding the migraine episode</h3>
+
+<div class="episode-details">
+    <ul id="all-episode-details">
+        <li><strong>Date of migraine episode:</strong>{{ episode.date }}</li>
+        <li><strong>Pain level:</strong>{{ episode.pain_level }}</li>
+        <li><strong>Symptoms of aura:</strong>{{ episode.aura_yesno }}</li>
+        <li><strong>Triggers:</strong>{{ episode.trigger_names }}</li>
+
+    </ul>
+</div>
+
+
+    <h3>Comments</h3>
+    {% if comments %}
+        {% for comment in comments %}
+        <div class="allcomments">
+            <p><strong>Date:</strong> {{ comment.comment_date }}</p>
+            <p><strong>Title:</strong> {{ comment.title }}</p>
+            <p><strong>Comment:</strong> {{ comment.comment_text }}</p>
+        </div>
+        {% endfor %}
+        
+    {% else %}
+        <p>No comments yet.</p>
+    {% endif %}
+
+
+<div class="addcomment">
+    <h3>Add a comment</h3>
+    <form action="{{ url_for('save_comment') }}" method="POST">
+        <input type="hidden" name="episode_id" value="{{ episode.id }}">
+        <label for="title">Comment Title</label>
+        <input type="text" name="title" id="title" required>
+        <label for="comment_date"> Date </label>
+        <input type="date" name="comment_date" id="comment_date" required>
+        <label for="comment_text"> Comment </label>
+        <textarea id="comment_text" name="comment_text" maxlength="200" required> </textarea>
+        <input type="submit" value="Add Comment">
+        
+    </form>
+</div>
+
+{% endblock %}
