@@ -5,6 +5,7 @@
 
 <table>
     <tr>
+        <th>ID</th>
         <th>Date</th>
         <th>Pain Level</th>
         <th>Aura</th>
@@ -13,6 +14,7 @@
     {% for episode in episodes %}
 
     <tr>
+        <td><a href="{{ url_for('show_episode', id=episode.id) }}">{{ episode.id }}</a></td>
         <td>{{ episode.date }}</td>
         <td>{{ episode.pain_level }}</td>
         <td>{{ episode.aura_yesno }}</td>
