@@ -23,7 +23,7 @@ class MigraineDatabase:
 
  def episode(self, episode_id):
     cur = self.cursor()
-    cur.execute('SELECT * FROM migraine_episode WHERE id = ?', (episode_id,))
+    cur.execute("SELECT migraine_episode.*, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id WHERE migraine_episode.id = ?", (episode_id,))
     return cur.fetchone()
 
  def triggers(self):
