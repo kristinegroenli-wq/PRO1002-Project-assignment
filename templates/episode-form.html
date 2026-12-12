@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <h2>Add New Migraine Episode</h2>
+    <div class="newepisodeform">
+        <form action="{{ url_for('save_episode') }}" method="POST">
+            <input type="hidden" name="id" value="{{ episode.id or '' }}">
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+            <label for="migraine_start">Start Time:</label>
+            <input type="time" id="migraine_start" name="migraine_start" required>
+            <label for="migraine_end">End Time:</label>
+            <input type="time" id="migraine_end" name="migraine_end" required>
+            <label for="pain_level">Pain Level (0-10):</label>
+            <input type="number" id="pain_level" name="pain_level" min="0" max="10" required>
+            <label for="aura">Symptoms of Aura:</label>
+                <select id="aura" name="aura" required>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+                </select>
+        
+        
+        <h3>Triggers:</h3>
+            <div class="addtriggers">   
+                {% for trigger in triggers %}
+                <input type="checkbox" id="trigger_{{ trigger.id }}" name="trigger_ids" value="{{ trigger.id }}">
+                <label for="trigger_{{ trigger.id }}">{{ trigger.trigger_name }}</label>
+                {% endfor %}
+            </div>
+                    
+            <input type="submit" value="Add Episode">
+        </form>
+    </div>
+    
+{% endblock %}
