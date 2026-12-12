@@ -17,8 +17,48 @@ def index():
     response = render_template('main.html', episodes=g.db.episodes())
     return response
 
+#page 2, one migraine episode
+@app.route('/episode/<int:id>')
+def show_episode(id):
+    response = render_template('oneepisode.html', episode=g.db.episode(id), comments=g.db.comments(id))
+    return response
 
- 
+
+#save comment
+@app.route('/comment/save', methods=['POST'])
+def save_comment():
+    comment = request.form
+    g.db.add_comment(comment)
+    return redirect(
+        url_for('show_episode', id=comment['episode_id']))
+
+#page 3, new migraine episode
+@app.route('/episode/new')
+def new_episode():
+    response = render_template('episode-form.html', episode={}, triggers=g.db.triggers())
+    return response
+@app.route('/episode/save', methods=['POST'])
+def save_episode():
+    episode = request.form
+    id = episode['id']
+    if id == '':
+        id = g.db.add_episode(episode)
+    else:
+        g.db.edit_episode(episode)
+    _set_triggers(g, int(id), episode)
+    return redirect(
+        url_for('show_episode', id=id))
+
+
+
+#connecting trigger to episode
+def _set_triggers(g, episode_id, form):
+    trigger_ids = form.getlist('trigger_ids')
+    episode_ids = [episode_id] *len(trigger_ids)
+    episode_triggers = list(zip(episode_ids, trigger_ids))
+    g.db.set_triggers(episode_id, episode_triggers)
+
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
