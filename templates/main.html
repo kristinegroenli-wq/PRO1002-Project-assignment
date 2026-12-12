@@ -7,6 +7,7 @@
     <tr>
         <th>ID</th>
         <th>Date</th>
+        <th>Duration (minutes)</th>
         <th>Pain Level</th>
         <th>Aura</th>
         <th>Triggers</th>
@@ -16,6 +17,7 @@
     <tr>
         <td><a href="{{ url_for('show_episode', id=episode.id) }}">{{ episode.id }}</a></td>
         <td>{{ episode.date }}</td>
+        <td>{{ episode.Duration }}</td>
         <td>{{ episode.pain_level }}</td>
         <td>{{ episode.aura_yesno }}</td>
         <td>{{ episode.trigger_names }}</td>
