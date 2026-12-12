@@ -18,12 +18,12 @@ class MigraineDatabase:
 
  def episodes(self):
     cur = self.cursor()
-    cur.execute("SELECT migraine_episode.*, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id GROUP BY migraine_episode.id ORDER BY date DESC")
+    cur.execute("SELECT migraine_episode.*, (strftime('%s', migraine_end) - strftime('%s', migraine_start)) / 60 AS Duration, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id GROUP BY migraine_episode.id ORDER BY date DESC")
     return cur.fetchall()
 
  def episode(self, episode_id):
     cur = self.cursor()
-    cur.execute("SELECT migraine_episode.*, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id WHERE migraine_episode.id = ?", (episode_id,))
+    cur.execute("SELECT migraine_episode.*, (strftime('%s', migraine_end) - strftime('%s', migraine_start)) / 60 AS Duration, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id WHERE migraine_episode.id = ?", (episode_id,))
     return cur.fetchone()
 
  def triggers(self):
@@ -62,7 +62,7 @@ class MigraineDatabase:
  def add_episode(self, episode):
     cur = self.cursor()
     cur.execute('INSERT INTO migraine_episode (user_id, date, migraine_start, migraine_end, pain_level, aura) '
-            'VALUES (?, ?, ?, ?, ?, ?)', (episode['user_id'], episode['date'], episode['migraine_start'], episode['migraine_end'], episode['pain_level'],episode['aura']))
+            'VALUES (?, ?, ?, ?, ?, ?)', (1, episode['date'], episode['migraine_start'], episode['migraine_end'], episode['pain_level'],episode['aura']))
     id = cur.lastrowid
     return id
 
