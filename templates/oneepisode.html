@@ -9,8 +9,7 @@
         <li><strong>Date of migraine episode:</strong>{{ episode.date }}</li>
         <li><strong>Pain level:</strong>{{ episode.pain_level }}</li>
         <li><strong>Symptoms of aura:</strong>{{ episode.aura_yesno }}</li>
-        <li><strong>Triggers:</strong>{{ episode.trigger_names }}</li>
-
+        <li><strong>Triggers:</strong><a href="{{ url_for('show_triggers') }}">{{ episode.trigger_names }}</a></li>
     </ul>
 </div>
 
