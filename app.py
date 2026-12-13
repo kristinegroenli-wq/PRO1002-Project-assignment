@@ -50,7 +50,6 @@ def save_episode():
         url_for('show_episode', id=id))
 
 
-
 #connecting trigger to episode
 def _set_triggers(g, episode_id, form):
     trigger_ids = form.getlist('trigger_ids')
@@ -58,7 +57,18 @@ def _set_triggers(g, episode_id, form):
     episode_triggers = list(zip(episode_ids, trigger_ids))
     g.db.set_triggers(episode_id, episode_triggers)
 
-    
+
+    #page 4, triggers (showing all triggers and episodes connected to one trigger)
+@app.route('/triggers')
+def show_triggers():
+    triggers = g.db.triggers()
+    episodes = {} #creating a dictionary to store episodes for each trigger (using the ONF example from collections 2 - dictionaries in module 2)
+    for trigger in triggers:
+        episodes[trigger['id']] = g.db.trigger_episodes(trigger['id'])
+    response = render_template('triggers.html', triggers=triggers, episodes=episodes)
+    return response
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
