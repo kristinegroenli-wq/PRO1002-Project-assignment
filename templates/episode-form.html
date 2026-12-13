@@ -23,7 +23,7 @@
             <div class="addtriggers">   
                 {% for trigger in triggers %}
                 <input type="checkbox" id="trigger_{{ trigger.id }}" name="trigger_ids" value="{{ trigger.id }}">
-                <label for="trigger_{{ trigger.id }}">{{ trigger.trigger_name }}</label>
+                <label for="trigger_{{ trigger.id }}"><a href="{{ url_for('show_triggers') }}">{{ trigger.trigger_name }}</a></label>
                 {% endfor %}
             </div>
                     
