@@ -23,6 +23,17 @@ def show_episode(id):
     response = render_template('oneepisode.html', episode=g.db.episode(id), comments=g.db.comments(id))
     return response
 
+@app.route('/episode/<int:id>/edit')
+def edit_episode(id):
+    selected_triggers = g.db.episode_trigger(id)
+    selected_ids = [trigger['id'] for trigger in selected_triggers]
+    response = render_template('episode-form.html',
+        episode=g.db.episode(id),
+        triggers=g.db.triggers(),
+        selected_ids=selected_ids)
+        
+    return response
+
 
 #save comment
 @app.route('/comment/save', methods=['POST'])
@@ -35,7 +46,7 @@ def save_comment():
 #page 3, new migraine episode
 @app.route('/episode/new')
 def new_episode():
-    response = render_template('episode-form.html', episode={}, triggers=g.db.triggers())
+    response = render_template('episode-form.html', episode={}, triggers=g.db.triggers(), selected_ids=[])
     return response
 @app.route('/episode/save', methods=['POST'])
 def save_episode():
