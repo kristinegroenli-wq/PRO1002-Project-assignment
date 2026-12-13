@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>All triggers and connected episodes</h2>
+<p>Click on an episode to view its details.</p>
+
+<!--For-Loop to return all the triggers and displaying the name in h3 -->
+{%for trigger in triggers %}
+
+<h3>{{ trigger.trigger_name }}: </h3>
+
+<!--list with for loop to display all episodes connected to trigger-->
+<ul>
+    {% for episode in episodes[trigger.id] %}
+    <li>Episode id: <a href="{{ url_for('show_episode', id=episode.id) }}">{{ episode.id }}</a>
+    </li>
+    {% endfor %}
+   
+</ul>
+
+ {% endfor %}
+
+ {% endblock %}
