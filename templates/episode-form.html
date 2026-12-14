@@ -5,24 +5,25 @@
         <form action="{{ url_for('save_episode') }}" method="POST">
             <input type="hidden" name="id" value="{{ episode.id or '' }}">
             <label for="date">Date:</label>
-            <input type="date" id="date" name="date" required>
+            <input type="date" id="date" name="date" value="{{ episode.date or '' }}" required>
             <label for="migraine_start">Start Time:</label>
-            <input type="time" id="migraine_start" name="migraine_start" required>
+            <input type="time" id="migraine_start" name="migraine_start" value="{{ episode.migraine_start or '' }}" required>
             <label for="migraine_end">End Time:</label>
-            <input type="time" id="migraine_end" name="migraine_end" required>
+            <input type="time" id="migraine_end" name="migraine_end" value="{{ episode.migraine_end or '' }}" required>
             <label for="pain_level">Pain Level (0-10):</label>
-            <input type="number" id="pain_level" name="pain_level" min="0" max="10" required>
+            <input type="number" id="pain_level" name="pain_level" min="0" max="10" value="{{ episode.pain_level or '' }}" required>
             <label for="aura">Symptoms of Aura:</label>
                 <select id="aura" name="aura" required>
-                <option value="1">Yes</option>
-                <option value="0">No</option>
+                <option value="1" {% if episode.aura == 1 %}selected{% endif %}>Yes</option>
+                <option value="0" {% if episode.aura == 0 %}selected{% endif %}>No</option>
                 </select>
         
         
         <h3>Triggers:</h3>
             <div class="addtriggers">   
                 {% for trigger in triggers %}
-                <input type="checkbox" id="trigger_{{ trigger.id }}" name="trigger_ids" value="{{ trigger.id }}">
+                <input type="checkbox" id="trigger_{{ trigger.id }}" name="trigger_ids" value="{{ trigger.id }}" 
+                {% if trigger.id in selected_ids %}checked{% endif %}>
                 <label for="trigger_{{ trigger.id }}"><a href="{{ url_for('show_triggers') }}">{{ trigger.trigger_name }}</a></label>
                 {% endfor %}
             </div>
