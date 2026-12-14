@@ -16,6 +16,8 @@ class MigraineDatabase:
  def cursor(self):
        return self.connection.cursor()
 
+ #found the strftime function on https://www.sqlitetutorial.net/sqlite-date-functions/sqlite-strftime-function/ to use for foratting the duration of the migraine episode in minutes. The strftime function is used to convert the start and end times of the migraine episode into seconds since 1970-01-01. Needed to divide by 60 to get duration in minutes.
+
  def episodes(self):
     cur = self.cursor()
     cur.execute("SELECT migraine_episode.*, (strftime('%s', migraine_end) - strftime('%s', migraine_start)) / 60 AS Duration, GROUP_CONCAT(triggers.trigger_name, ', ') AS trigger_names, CASE WHEN aura = 1 THEN 'Yes' ELSE 'No' END AS aura_yesno FROM migraine_episode LEFT JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id LEFT JOIN triggers ON triggers.id = episode_trigger.trigger_id GROUP BY migraine_episode.id ORDER BY date DESC")
@@ -48,7 +50,7 @@ class MigraineDatabase:
 
  def trigger_episodes(self, trigger_id):
     cur = self.cursor()
-    cur.execute('SELECT * FROM migraine_episode JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id WHERE episode_trigger.trigger_id = ?', (trigger_id,))
+    cur.execute('SELECT migraine_episode.* FROM migraine_episode JOIN episode_trigger ON migraine_episode.id = episode_trigger.episode_id WHERE episode_trigger.trigger_id = ?', (trigger_id,))
     return cur.fetchall()
 
  def comments(self, episode_id):
