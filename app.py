@@ -39,6 +39,8 @@ def edit_episode(id):
 @app.route('/comment/save', methods=['POST'])
 def save_comment():
     comment = request.form
+    if comment.get('comment_text', '') == '':
+        return "Comment cannot be empty.", 400
     g.db.add_comment(comment)
     return redirect(
         url_for('show_episode', id=comment['episode_id']))
@@ -51,6 +53,10 @@ def new_episode():
 @app.route('/episode/save', methods=['POST'])
 def save_episode():
     episode = request.form
+    pain_level = request.form.get('pain_level', type=int) 
+    if pain_level is None or pain_level < 0 or pain_level > 10:
+        return "Pain level must be between 0 and 10.", 400
+        
     id = episode['id']
     if id == '':
         id = g.db.add_episode(episode)
