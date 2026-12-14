@@ -1,5 +1,26 @@
+body {
+    /* uigradients.com, copied from the example in module 6 and adjusted */
+    background: #0f0c29;  
+    background: -webkit-linear-gradient(to right, #FEAC5E, #C779D0, #4BC0C8);  
+    background: linear-gradient(to right, #FEAC5E, #C779D0, #4BC0C8);
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    font-family: Oxygen, sans-serif;
+    color: #241B35;
+    margin: 20px;
+
+}
+
+a {
+    color: #241B35;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+
 nav {
-    border: thin solid black;
+    background-color: #4BC0C8;
+    border: thin solid white;
     border-left: none;
     border-right: none;
     margin: 0 0 1em 0;
@@ -16,6 +37,28 @@ nav li {
     padding-right: 1em;
 }
 
+nav a {
+    color: #241B35;
+    text-decoration: underline;
+    padding: 5px 10px;
+    
+}
+
+nav a:focus-visible {
+
+    outline: 3px dotted yellow;
+    outline-offset: 2px;
+    background-color: #0888f0;
+     
+}
+nav a:hover {
+    background-color: rgb(107, 105, 231);
+}
+
+nav a:visited {
+    color: #241B35;
+}
+
 
 td {
     padding-right: 2em;
@@ -24,7 +67,7 @@ td {
 
 th {
     padding-right: 2em;
-    border: 2px solid black;
+    border: 2px solid white;
 }
 
 
@@ -35,5 +78,5 @@ th {
 .allcomments {
     padding-left: 2em;
     margin-bottom: 2em;
-    border: 1px solid black;
+    border: 1px solid white;
 }
