@@ -1,6 +1,6 @@
 {% extends 'layout.html' %}
 {% block content %}
-    <h2>Add New Migraine Episode</h2>
+    <h2>Add New Or Edit Migraine Episode</h2>
     <div class="newepisodeform">
         <form action="{{ url_for('save_episode') }}" method="POST">
             <input type="hidden" name="id" value="{{ episode.id or '' }}">
@@ -28,7 +28,7 @@
                 {% endfor %}
             </div>
                     
-            <input type="submit" value="Add Episode">
+            <button type="submit">Add Episode</button>
         </form>
     </div>
     
