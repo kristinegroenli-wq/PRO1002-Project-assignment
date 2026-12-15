@@ -6,10 +6,10 @@
 
 <div class="episode-details">
     <ul id="all-episode-details">
-        <li><strong>Date of migraine episode:</strong>{{ episode.date }}</li>
-        <li><strong>Pain level:</strong>{{ episode.pain_level }}</li>
-        <li><strong>Symptoms of aura:</strong>{{ episode.aura_yesno }}</li>
-        <li><strong>Triggers:</strong><a href="{{ url_for('show_triggers') }}">{{ episode.trigger_names }}</a></li>
+        <li><strong>Date of migraine episode: </strong>{{ episode.date }}</li>
+        <li><strong>Pain level: </strong>{{ episode.pain_level }}</li>
+        <li><strong>Symptoms of aura: </strong>{{ episode.aura_yesno }}</li>
+        <li><strong>Triggers: </strong><a href="{{ url_for('show_triggers') }}">{{ episode.trigger_names }}</a></li>
     </ul>
 </div>
 
@@ -41,7 +41,7 @@
         <input type="date" name="comment_date" id="comment_date" required>
         <label for="comment_text"> Comment </label>
         <textarea id="comment_text" name="comment_text" maxlength="200" required></textarea>
-        <input type="submit" value="Add Comment">
+        <button type="submit">Add Comment</button>
         
     </form>
 </div>
