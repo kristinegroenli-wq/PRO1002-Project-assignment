@@ -5,7 +5,7 @@ class MigraineTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.database = MigraineDatabase(':memory:')
-        with open("migraine_database_dump.sql", "r") as file:
+        with open("createdatabase1.sql", "r") as file:
             sql_script = file.read()
             cursor = cls.database.cursor()
             cursor.executescript(sql_script)            
