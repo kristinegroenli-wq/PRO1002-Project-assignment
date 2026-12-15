@@ -59,15 +59,20 @@ nav a:visited {
     color: #241B35;
 }
 
+table {
+    margin-top: 2em;
+}
 
 td {
     padding-right: 2em;
     border: 2px solid blueviolet;
+    
 }
 
 th {
     padding-right: 2em;
     border: 2px solid white;
+   
 }
 
 
@@ -79,4 +84,41 @@ th {
     padding-left: 2em;
     margin-bottom: 2em;
     border: 1px solid white;
+}
+
+button {
+    background-color: #C779D0;
+    color: #241B35;
+    border: solid 1px #241B35;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 2px;
+    cursor: pointer;
+}
+
+.addcomment {
+    background-color: #4BC0C8;
+    color: #241B35;
+    border: solid 1px #241B35;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px 2px;
+    cursor: pointer;
+}
+
+.addcomment form {
+    display: flex;
+    flex-direction: column;
+}
+
+.addcomment textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
 }
